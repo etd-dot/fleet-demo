@@ -2,43 +2,287 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#192838;font:15px system-ui;font-variant-numeric:tabular-nums}header{background:#152638;color:white}header>div,main{max-width:1220px;margin:auto;padding:0 4%}header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{min-height:74px;padding-block:12px;gap:30px}strong{font-size:21px;letter-spacing:-.7px}strong i{display:inline-block;background:#5fe2bc;width:8px;height:20px;transform:skew(-22deg);box-shadow:11px 0 #5fe2bc;margin:0 21px -2px 4px}small,.muted,label{color:#627183;font-size:13px}header small{margin-left:auto;color:#bdd1dc}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dce2e7;border-radius:10px;padding:11px 15px;cursor:pointer}button{font-weight:550}button:hover,tr[onclick]:hover{filter:brightness(.95);background-color:#edf4f6;color:#18453f}nav button{background:none;color:#bbcad6;border:none;font-size:14px}.active{background:#304458;color:white}.primary{background:#007962;color:white;border:0;padding:13px 20px}.row{justify-content:space-between}h1{font-size:30px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0}main{padding-block:32px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}article,section{background:white;border:1px solid #e1e6ea;border-radius:16px;padding:22px;min-width:0}article:first-child{background:#10594f;color:white;border:none}article:first-child small{color:#c3eade}article b{display:block;font-size:clamp(22px,2.4vw,34px);letter-spacing:-1px;margin:9px 0}section{margin-bottom:18px}.split{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.bars{height:153px;display:flex;gap:3%;align-items:end;border-bottom:1px solid #dae1e6;background:repeating-linear-gradient(white 0 37px,#eff2f5 37px 38px);margin:18px 0 31px}.bar{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:4px;position:relative}.bar i{width:26%;max-width:30px;border-radius:5px 5px 0 0}.bar small{position:absolute;bottom:-24px;white-space:nowrap}.green{background:#149b82}.orange{background:#f4a668}em{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 10px}.line{padding:14px 0;border-bottom:1px solid #eef0f3}.pos{color:#00765c}.neg{color:#ae4821}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:12px}td,th{text-align:right;padding:14px 10px;border-bottom:1px solid #eef1f4}th{font-size:13px;font-weight:500;color:#657484;background:#f7f9fa}td:first-child,th:first-child{text-align:left}td svg{vertical-align:middle;margin-right:10px}tr[onclick]{cursor:pointer}.filters button{font-size:13px;padding:8px 11px}dialog{border:none;border-radius:18px;padding:26px;width:min(440px,94%);color:inherit}dialog::backdrop{background:#10233688}label{display:block;margin:14px 0}label>*{display:block;width:100%;margin-top:5px;font-size:16px;color:#192838}input{cursor:text}form .primary{width:100%}footer{padding:6px 0 30px}.plain{background:none;border:0;padding:6px;color:#007962}
 @media(max-width:800px){.split,.grid{grid-template-columns:1fr}.split{gap:0}header>div{gap:9px}nav{order:3;width:100%;gap:3px}nav button{padding:9px}main{padding-block:20px}article,section{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}article:first-child{grid-column:span 2}article:first-child b{font-size:30px}article b{font-size:clamp(15px,4.6vw,23px)}article small{font-size:12px}h1{font-size:24px}.row{gap:9px}select,button{padding:10px;font-size:14px}.primary{padding:12px}.bar small{font-size:11px}.bars{height:123px}td{padding:13px 6px}.fleet td:nth-child(2),.fleet th:nth-child(2),.fleet td:nth-child(3),.fleet th:nth-child(3){display:none}header small{font-size:11px}}
+.actions,.quick,.datesNav,.range{display:flex;align-items:center}
+.actions{gap:10px}
+.actions button{font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px}
+.actions button span{font-size:21px;font-weight:400;line-height:1}
+.spend{background:#b44924}
+.primary:hover,.primary:focus-visible{background:#006350;color:white}
+.spend:hover,.spend:focus-visible{background:#963816}
+.period{margin:22px 0 18px;gap:14px}
+.period+.grid{margin-top:0}
+.quick{gap:3px;flex-wrap:wrap}
+.quick button{background:transparent;color:#4e6072;border-color:transparent;font-size:14px;padding:10px 12px}
+.quick button[aria-pressed=true]{color:#fff;background:#304458}
+.quick button:hover{background:#dde7ec;color:#1a435a}
+.datesNav{border:1px solid #dce2e7;border-radius:11px;background:white;overflow:hidden}
+.datesNav button{border:0;border-radius:0;height:41px;padding:0 12px;font-size:23px}
+.datesNav .range{gap:9px;justify-content:center;font-size:14px;border-inline:1px solid #e4e9ee}
+.range svg{color:#007962}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #118877;outline-offset:-2px}
+#rangeWarning{color:#a6361e;font-size:14px}
+label input[type=date]{min-width:0;min-height:45px}
+.notice{font-size:14px;background:#fff8ed;padding:12px 18px}
+.line span{overflow-wrap:anywhere;min-width:0}
+.bar small{max-width:120%;font-size:12px}
+@media(max-width:980px){
+.period{justify-content:center}
+}
+@media(max-width:800px){
+.heading,.period{align-items:stretch}
+.actions{width:100%;margin-top:6px;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+.actions button{font-size:clamp(12px,3.55vw,15px);padding:10px 2px;gap:3px}
+.actions button span{font-size:17px}
+.period{margin:14px 0;gap:10px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:3px;background:#e8edf2;border-radius:12px;padding:3px}
+.quick button{padding:10px 0;font-size:13px}
+.datesNav{width:100%;justify-content:space-between}
+.datesNav button{height:44px;padding:0 14px}
+.datesNav .range{flex:1;padding:0 1px;font-size:clamp(12px,3.55vw,14px)}
+.bar small{font-size:clamp(9px,2.7vw,12px)}
+dialog{padding:20px}
+}
+.scope{display:flex;width:fit-content;max-width:100%;gap:4px;padding:4px;margin-top:20px;background:#e6ebf0;border-radius:14px}
+.scope button{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 18px;min-height:42px;border:0;border-radius:10px;background:transparent;color:#435567;font-size:15px;white-space:nowrap;transition:background .15s,color .15s}
+.scope button:hover{background:#f7fafb;filter:none}
+.scope button[aria-pressed=true]{background:#086857;color:#fff;box-shadow:0 1px 3px #153d3526}
+.scope button:focus-visible{outline:2px solid #163f55;outline-offset:1px}
+.scope small{font-size:12px;font-weight:650;line-height:20px;min-width:21px;padding:0 6px;border-radius:7px;background:#f8fafc;color:#516174}
+.scope [aria-pressed=true] small{background:#d2f6e9;color:#095647}
+.scope+.period{margin-top:16px}
+@media(max-width:800px){
+.scope{width:100%;margin-top:13px;gap:2px;padding:3px}
+.scope button{flex:1 0 auto;gap:4px;font-size:clamp(12px,3.55vw,15px);padding:10px 3px;min-height:44px}
+.scope small{font-size:11px;min-width:17px;padding:0 4px;line-height:18px}
+.scope+.period{margin-top:10px}
+}
 </style>
-<header><div><strong><i></i>Автопарк</strong><nav id="nav"></nav><small>● Демоданные</small></div></header><main id="app"></main><dialog id="dlg"><form id="form"></form></dialog>
+<header><div><strong><i></i>Автопарк</strong><nav id="nav"></nav><small>● Демоданные</small></div></header><main id="app"></main><dialog id="dates" aria-labelledby="rangeTitle">
+<form id="rangeForm">
+<div class="row"><h2 id="rangeTitle">Свой период</h2><button type="button" aria-label="Закрыть" onclick="$('dates').close()">✕</button></div>
+<label>С<input type="date" id="begin" min="0001-01-01" max="9999-12-31" required></label>
+<label>По включительно<input type="date" id="finish" min="0001-01-01" max="9999-12-31" required></label>
+<p id="rangeWarning" role="alert"></p>
+<button class="primary">Применить</button>
+</form>
+</dialog><dialog id="dlg" aria-labelledby="formTitle"><form id="form"></form></dialog>
 <script>
 const $=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString('ru')+' ₽',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),sum=a=>a.reduce((s,x)=>s+x.v,0),names=['А 142 КТ','В 325 МР','К 708 АС','Е 108 ВК','А 205 ТМ','К 307 ЕА','Р 405 СК','М 539 АО','Т 680 РА','В 781 НС','Общие расходы'],types=['Обзор','Автопарк','Операции'],fmt=d=>d.toISOString().slice(0,10),day=(s,n)=>fmt(new Date(+new Date(s)+86400000*n)),rub=(n)=>'<b class="'+(n<0?'neg':'pos')+'">'+money(n)+'</b>'
-let data=[],page=0,id=-1,filter=0,end='2026-12-14',start='2026-12-01',period='Декабрь',extra=[[],[]]
+let data=[],page=0,id=-1,filter=0,end='2026-12-14',start='2026-12-01',period='Месяц',extra=[[],[]]
 for(let m=1;m<=12;m++)for(let d of [3,10,14,24]){let date=fmt(new Date(Date.UTC(2026,m-1,d)));if(date>end)continue
 for(let i=0;i<10;i++){let t=i<3,k=(m*31+i*73+d*11)%97,add=(c,v,n='')=>data.push({i,date,c,v,n}),v=t?112000+k*630:36400+k*230
 add(t?'Доход за работу':'Продажа билетов',v);add('Зарплата',t?-27900:-14100);add('Пробег',0,t?1430+k:930+k);if(t){add('Топливо',-35000-k*80,510+k);add('Диспетчер',-v*.08);add('Рейсы',0,1)}if(k%3===0)add('Ремонт и ТО',-k*310)}
 if(d===3)data.push({i:10,date,c:'Офис',v:-45000},{i:10,date,c:'Налоги',v:-82000})}
-const seed=structuredClone(data)
-function go(p,i=-1){page=p;id=i;filter=0;if(i>=0)setPeriod(i<3?'Месяц':'Неделя');else{if(period==='Неделя')setPeriod('Месяц');else render()}scrollTo(0,0)}
-function setPeriod(p){period=p;end='2026-12-14';start=p==='Неделя'?(end='2026-12-20','2026-12-14'):({'3 месяца':'2026-10-01','6 месяцев':'2026-07-01','Год':'2026-01-01'}[p]||'2026-12-01');render()}
-function shift(n){let a=new Date(start);if(period==='Неделя'){start=day(start,n*7);end=day(start,6)}else{let span=({'3 месяца':3,'6 месяцев':6,'Год':12}[period]||1);a.setUTCMonth(a.getUTCMonth()+n*span);start=fmt(a);a.setUTCMonth(a.getUTCMonth()+span);end=day(fmt(a),-1)}render()}
+const today='2026-12-14'
+const presets=['Неделя','Месяц','3 месяца','6 месяцев','Год','Свой период']
+const months={'Месяц':1,'3 месяца':3,'6 месяцев':6,'Год':12}
+const ruDate=s=>s.split('-').reverse().join('.')
+const daysBetween=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000+1
+const monthStart=(d,delta=0)=>{
+  const t=new Date(d)
+  t.setUTCDate(1)
+  t.setUTCMonth(t.getUTCMonth()+delta)
+  return fmt(t)
+}
+let fromPage=0,fromFilter=0,explicitPeriod=false,mode='income'
+function go(p,i=-1){
+  if(i>=0){fromPage=page;fromFilter=filter}
+  page=p;id=i
+  if(!explicitPeriod) preset(i>=3?'Неделя':'Месяц')
+  render();scrollTo(0,0)
+}
+function backToList(){
+  page=fromPage;filter=fromFilter;id=-1
+  if(!explicitPeriod)preset('Месяц')
+  render()
+}
+function preset(p){
+  period=p
+  if(p==='Неделя'){
+    start=day(today,-((new Date(today).getUTCDay()+6)%7))
+    end=day(start,6)
+  }else{
+    start=monthStart(today,1-months[p])
+    end=today
+  }
+}
+function setPeriod(p){
+  if(p==='Свой период')return chooseDates()
+  explicitPeriod=true
+  preset(p)
+  render()
+}
+function shift(n){
+  const count=daysBetween(start,end)
+  let a,b
+  if(period==='Свой период'||period==='Неделя'){
+    a=day(start,n*count);b=day(end,n*count)
+  }else{
+    const span=months[period]
+    a=monthStart(start,n*span);b=day(monthStart(a,span),-1)
+    if(a===monthStart(today,1-span))b=today
+  }
+  if(a.length!==10||b.length!==10||a<'0001-01-01')return
+  explicitPeriod=true;start=a;end=b;render()
+}
+function chooseDates(){
+  $('begin').value=start
+  $('finish').value=end
+  $('rangeWarning').textContent=''
+  $('dates').showModal()
+}
+$('rangeForm').onsubmit=e=>{
+  e.preventDefault()
+  const a=$('begin').value,b=$('finish').value
+  if(a>b){
+    $('rangeWarning').textContent='Дата окончания должна быть не раньше даты начала.'
+    $('finish').focus()
+    return
+  }
+  start=a;end=b;period='Свой период';explicitPeriod=true
+  $('dates').close();render()
+}
+function included(i){
+  return filter===0||(filter===1?i<3:i>=3&&i<10)
+}
+function groupTabs(){
+  if(id>=0)return ''
+  const groups=['Весь парк','Фуры','Маршрутки']
+  const counts=[10,3,7]
+  return '<div class="scope" role="group" aria-label="Тип транспорта">'+groups.map((name,i)=>
+    `<button aria-label="${name}" aria-pressed="${i===filter}" onclick="filter=${i};render()">${name}<small aria-hidden="true">${counts[i]}</small></button>`
+  ).join('')+'</div>'
+}
+function breakdown(a,line){
+  if(!filter)return '<h2>Из чего сложился итог</h2>'+line('Фуры · 3',rub(sum(a.filter(x=>x.i<3))))+line('Маршрутки · 7',rub(sum(a.filter(x=>x.i>=3&&x.i<10))))+line('Общие расходы',rub(sum(a.filter(x=>x.i===10))))
+  const costs=a.filter(x=>x.v<0)
+  return '<h2>Расходы '+(filter===1?'фур':'маршруток')+'</h2>'+
+    baseExpense.map(c=>line(c,money(-sum(costs.filter(x=>x.c===c))||0))).join('')+
+    line('Остальные статьи',money(-sum(costs.filter(x=>!baseExpense.includes(x.c)))||0))
+}
+function controls(){
+  const title=id<0?(page?types[page]:'Финансы парка'):names[id]
+  const choices=presets.map(p=>`<button aria-pressed="${period===p}" onclick="setPeriod('${p}')">${p}</button>`).join('')
+  return `<div class="row heading">
+    <div class="row">${id<0?'':'<button class="plain" onclick="backToList()">← Назад</button>'+car(id)}<h1>${title}</h1></div>
+    <div class="actions">
+      <button class="primary" onclick="openForm('income')"><span aria-hidden="true">＋</span> Добавить доход</button>
+      <button class="primary spend" onclick="openForm('expense')"><span aria-hidden="true">−</span> Добавить расход</button>
+    </div>
+  </div>
+  ${groupTabs()}
+  <div class="row period">
+    <div class="quick" role="group" aria-label="Период">${choices}</div>
+    <div class="datesNav">
+      <button aria-label="Предыдущий период" onclick="shift(-1)">‹</button>
+      <button class="range" title="Выбрать даты" onclick="chooseDates()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+        ${ruDate(start)} — ${ruDate(end)}
+      </button>
+      <button aria-label="Следующий период" onclick="shift(1)">›</button>
+    </div>
+  </div>`
+}
+function buckets(a,inc,cost){
+  const count=daysBetween(start,end)
+  const bars=[]
+  const step=Math.ceil(count/5)
+  for(let offset=0;offset<count;offset+=step){
+    const first=day(start,offset),last=day(start,Math.min(count-1,offset+step-1))
+    const part=a.filter(x=>x.date>=first&&x.date<=last)
+    const label=count>365?ruDate(first).slice(3):count<=31&&start.slice(0,7)===end.slice(0,7)&&last!==first?first.slice(8)+'–'+last.slice(8):ruDate(first).slice(0,5)
+    bars.push([label,inc(part),cost(part),ruDate(first)+' — '+ruDate(last)])
+  }
+  return bars
+}
 function car(i){return '<svg width="40" height="27" viewBox="0 0 48 30" fill="#72879a">'+(i<3?'<rect x="1" y="3" width="29" height="19" rx="2"/><path d="M32 8h8l6 9v5H32z" fill="#1e766c"/>':'<path d="M2 23V7Q2 4 6 4H34L46 17V23Z" fill="#367d94"/><path d="M6 8h8v7H6zm10 0h8v7h-8zm10 0h7l7 7H26z" fill="#ddf3f6"/>')+'<g fill="#20354b" stroke="white"><circle cx="10" cy="23" r="4.5"/><circle cx="37" cy="23" r="4.5"/></g></svg>'}
 function render(){
 $('nav').innerHTML=types.map((x,j)=>'<button class="'+(page===j?'active':'')+'" onclick="go('+j+')">'+x+'</button>').join('')
-let a=data.filter(x=>x.date>=start&&x.date<=end&&(id<0||x.i===id)),inc=b=>sum(b.filter(x=>x.v>0)),cost=b=>inc(b)-sum(b),sub=i=>a.filter(x=>x.i===i),all=sum(a),common=sum(sub(10)),line=(l,v)=>'<div class="row line"><span>'+l+'</span>'+v+'</div>',options=['Месяц','3 месяца','6 месяцев','Год'];if(id>=3)options.unshift('Неделя')
-let h='<div class=row><h1>'+(id<0?(page?types[page]:'Финансы парка'):'<button class=plain onclick="go(1)">← Назад</button> '+names[id])+'</h1><div class=row><select aria-label="Период" onchange="setPeriod(this.value)">'+options.map(x=>'<option '+(x===period?'selected':'')+'>'+x+'</option>').join('')+'</select><button class=primary onclick="openForm()">＋ Операция</button></div></div><div style="margin-top:14px"><button class=plain onclick="shift(-1)">◀</button> '+start.split('-').reverse().join('.')+' — '+end.split('-').reverse().join('.')+' <button class=plain onclick="shift(1)">▶</button></div>'
-if(page!==2)h+='<div class=grid>'+[['Итог',all,id<0?'С учётом общих расходов':'До общих расходов'],['Доходы',inc(a),a.filter(x=>x.v>0).length+' поступл.'],['Расходы',cost(a),a.filter(x=>x.v<0).length+' спис.']].map(([l,v,b])=>'<article><small>'+l+'</small><b>'+money(v)+'</b><small>'+b+'</small></article>').join('')+'</div>'
-if(!page){let bars=[],days=(new Date(end)-new Date(start))/86400000+1,step=days<=31?Math.ceil(days/5):days>190?2:1
-for(let s=start;s<=end;){let dt=new Date(s);dt.setUTCMonth(dt.getUTCMonth()+step);let next=days<=31?day(s,step):fmt(dt),b=a.filter(x=>x.date>=s&&x.date<next);bars.push([days<=31?s.slice(8)+'–'+(next>end?end:day(next,-1)).slice(8):new Date(s).toLocaleString('ru',{month:'short',timeZone:'UTC'}),inc(b),cost(b)]);s=next}
+let a=data.filter(x=>x.date>=start&&x.date<=end&&(id<0?included(x.i):x.i===id)),inc=b=>sum(b.filter(x=>x.v>0)),cost=b=>inc(b)-sum(b),sub=i=>a.filter(x=>x.i===i),all=sum(a),line=(l,v)=>'<div class="row line"><span>'+l+'</span>'+v+'</div>'
+let h=controls()
+if(page!==2)h+='<div class=grid>'+[[all<0?'Убыток':'Прибыль',all,id<0&&!filter?'С учётом общих расходов':'До общих расходов'],['Доходы',inc(a),'Поступлений за период · '+a.filter(x=>x.v>0).length],['Расходы',cost(a),'Списаний за период · '+a.filter(x=>x.v<0).length]].map(([l,v,b])=>'<article><small>'+l+'</small><b>'+money(v)+'</b><small>'+b+'</small></article>').join('')+'</div>'
+if(!page){const bars=buckets(a,inc,cost)
 let max=Math.max(1,...bars.flat().filter(Number.isFinite))
-h+='<div class=split><section><div class=row><h2>Динамика</h2><small><em class=green></em>Доходы<em class=orange></em>Расходы</small></div><div class=bars>'+bars.map(([l,v,w])=>'<div class=bar title="'+money(v)+' / '+money(w)+'"><i class=green style="height:'+100*v/max+'%"></i><i class=orange style="height:'+100*w/max+'%"></i><small>'+l+'</small></div>').join('')+'</div></section><section><h2>Из чего сложился итог</h2>'+line('Фуры · 3',rub(sum(a.filter(x=>x.i<3))))+line('Маршрутки · 7',rub(sum(a.filter(x=>x.i>=3&&x.i<10))))+line('Офис и налоги',rub(common))+'<button class=plain onclick="go(2)">Все операции →</button></section></div>'}
-if(page!==2&&id<0)h+='<section><div class=row><h2>По машинам</h2><div class="row filters">'+['Все','Фуры','Маршрутки'].map((l,j)=>'<button class="'+(j===filter?'active':'')+'" onclick="filter='+j+';render()">'+l+'</button>').join('')+'</div></div><div class=scroll><table class=fleet><tr><th>Машина</th><th>Доходы</th><th>Расходы</th><th>Итог</th><th></th></tr>'+names.slice(0,10).map((l,i)=>filter&&filter!==(i<3?1:2)?'':'<tr onclick="go(1,'+i+')"><td>'+car(i)+' <b>'+l+'</b></td><td>'+money(inc(sub(i)))+'</td><td>'+money(cost(sub(i)))+'</td><td>'+rub(sum(sub(i)))+'</td><td>›</td></tr>').join('')+'</table></div></section>'
+h+='<div class=split><section><div class=row><h2>Динамика</h2><small><em class=green></em>Доходы<em class=orange></em>Расходы</small></div><div class=bars>'+bars.map(([l,v,w,span])=>'<div class=bar title="'+span+' · '+money(v)+' / '+money(w)+'"><i class=green style="height:'+100*v/max+'%"></i><i class=orange style="height:'+100*w/max+'%"></i><small>'+l+'</small></div>').join('')+'</div></section><section>'+breakdown(a,line)+'<button class=plain onclick="go(2)">Все операции →</button></section></div>'}
+if(page!==2&&id<0)h+='<section><h2>По машинам</h2><div class=scroll><table class=fleet><tr><th>Машина</th><th>Доходы</th><th>Расходы</th><th>Итог</th><th></th></tr>'+names.slice(0,10).map((l,i)=>!included(i)?'':'<tr onclick="go(1,'+i+')"><td>'+car(i)+' <b>'+l+'</b></td><td>'+money(inc(sub(i)))+'</td><td>'+money(cost(sub(i)))+'</td><td>'+rub(sum(sub(i)))+'</td><td>›</td></tr>').join('')+'</table></div></section>'
 if(id>=0){let qty=c=>a.filter(x=>x.c===c).reduce((s,x)=>s+Number(x.n),0),km=qty('Пробег'),per=n=>km?(n/km).toFixed(2):'—'
-h+='<div class=split><section><h2>Доходы и расходы</h2>'+[...new Set(a.filter(x=>x.v).map(x=>x.c))].map(c=>line(esc(c),rub(sum(a.filter(x=>x.c===c))))).join('')+'</section><section><h2>Показатели</h2>'+line('Пробег',km+' км')+(id<3?line('Рейсы',qty('Рейсы'))+line('Топливо',qty('Топливо')+' л')+line('л / 100 км',per(qty('Топливо')*100))+['Себестоимость','Доход','Прибыль'].map((l,j)=>line(l+' / км',per([cost(a),inc(a),all][j])+' ₽')).join(''):'')+'</section></div>'}
+h+='<div class=split><section><h2>Доходы и расходы</h2>'+[...new Set(a.filter(x=>x.v).map(x=>x.c))].map(c=>line(esc(c),rub(sum(a.filter(x=>x.c===c))))).join('')+'</section><section><div class=row><h2>Показатели</h2><button class=plain onclick="openForm(&quot;metric&quot;)">＋ Внести</button></div>'+line('Пробег',km+' км')+(id<3?line('Рейсы',qty('Рейсы'))+line('Топливо',qty('Топливо')+' л')+line('л / 100 км',per(qty('Топливо')*100))+['Себестоимость','Доход','Прибыль'].map((l,j)=>line(l+' / км',per([cost(a),inc(a),all][j])+' ₽')).join(''):'')+'</section></div>'}
 if(id>=0||page===2)h+='<section><h2>Операции</h2>'+a.sort((x,y)=>y.date.localeCompare(x.date)||data.indexOf(y)-data.indexOf(x)).map(x=>line('<div>'+esc(x.c)+'<br><small>'+x.date+' · '+names[x.i]+(x.n&&x.v?' · '+esc(x.n)+(x.c==='Топливо'?' л':''):'')+'</small></div>',x.v?rub(x.v):x.n+(x.c==='Пробег'?' км':' шт.'))).join('')+(!a.length?'Нет записей за период':'')+'</section>'
 $('app').innerHTML=h+'<footer><small>Прототип · Изменения действуют до перезагрузки страницы</small></footer>'}
-function openForm(){$('form').innerHTML='<div class=row><h2>Новая операция</h2><button type=button onclick="dlg.close()">✕</button></div><label>Дата<input required type=date id=date value="'+(end>'2026-12-14'&&start<='2026-12-14'?'2026-12-14':end)+'"></label><label>Машина или предприятие<select id=vehicle onchange="cats()">'+names.map((l,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+(i<3?'Фура · ':i<10?'Маршрутка · ':'')+l+'</option>').join('')+'</select></label><div id=fields></div><button class=primary>Сохранить</button>';cats();$('dlg').showModal()}
-function cats(){let i=+$('vehicle').value,t=i<3,common=i===10
-$('fields').innerHTML='<label>Статья<select id=cat onchange="details()">'+[...common?[]:[t?'Доход за работу':'Продажа билетов','Прочий доход',...extra[0]],...common?['Офис','Налоги']:['Ремонт и ТО','Зарплата',...t?['Топливо','Диспетчер','Платон','Автодор','Штрафы','Лизинг','Рейсы']:[],'Пробег'],'Прочий расход',...extra[1],...common?[]:['＋ Статья дохода'],'＋ Статья расхода'].map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></label><div id=detail></div>';details()}
-function field(l,k='amount',type='number'){return '<label>'+l+'<input id="'+k+'" required type="'+type+'" min="0.01" step="0.01"></label>'}
-function details(p=false){let c=$('cat').value;$('detail').innerHTML=(c.startsWith('＋')?field('Название','custom','text'):'')+(c==='Диспетчер'?'<label>Способ расчёта<select onchange="details(this.selectedIndex===1)"><option>Сумма</option><option '+(p?'selected':'')+'>Процент от рейса</option></select></label>':'')+(p?field('Полная стоимость рейса, ₽','base')+field('Ставка, %')+'<p id=calc></p>':field(c==='Рейсы'?'Количество рейсов':c==='Пробег'?'Пройдено, км':'Сумма, ₽'))+(c==='Топливо'?field('Литры','note'):c.startsWith('Проч')?field('Пояснение','note','text'):'');if(c==='Рейсы')$('amount').step=1,$('amount').min=1;if(p)$('detail').oninput=()=>{if($('base'))$('calc').textContent='Комиссия '+money($('amount').value*$('base').value/100)}}
-$('form').onsubmit=e=>{e.preventDefault();let i=+$('vehicle').value,c=$('cat').value,date=$('date').value,v=+$('amount').value,n=$('note')?.value||''
-if($('custom')){let j=+c.endsWith('расхода');c=$('custom').value.trim();if(!c||data.some(x=>x.c===c)||[...$('cat').options].some(o=>o.text===c))return alert('Выберите уникальное название');extra[j].push(c)}
-if($('base')){n=v+'% от '+money(+$('base').value);v=Math.round(v*$('base').value)/100}
-if(['Пробег','Рейсы'].includes(c)){n=v;v=0}else if(!['Доход за работу','Продажа билетов','Прочий доход',...extra[0]].includes(c))v=-v
-data.push({i,c,date,v,n});$('dlg').close();if(id>=0&&id!==i){id=-1;page=2}if(date<start||date>end){period='Месяц';start=date.slice(0,8)+'01';let dt=new Date(start);dt.setUTCMonth(dt.getUTCMonth()+1);end=day(fmt(dt),-1)}render();scrollTo(0,0)}
+const baseIncome=['Доход за работу','Продажа билетов','Прочий доход']
+const baseExpense=['Ремонт и ТО','Зарплата']
+const truckExpense=['Топливо','Диспетчер','Платон','Автодор','Штрафы','Лизинг']
+const overhead=['Офис','Налоги']
+const metrics=['Пробег','Рейсы']
+const titles={income:'Добавить доход',expense:'Добавить расход',metric:'Внести показатели'}
+function openForm(kind){
+  mode=kind
+  const spending=kind==='expense'
+  const vehicles=names.map((l,i)=>{
+    if(!included(i)||(!spending&&i===10))return ''
+    return `<option value="${i}" ${i===id?'selected':''}>${i<3?'Фура · ':i<10?'Маршрутка · ':''}${l}</option>`
+  }).join('')
+  const date=today>=start&&today<=end?today:end
+  $('form').innerHTML=`<div class=row><h2 id="formTitle">${titles[kind]}</h2><button aria-label="Закрыть" type=button onclick="$('dlg').close()">✕</button></div>
+    <label>Дата<input required type=date min="0001-01-01" max="9999-12-31" id=date value="${date}"></label>
+    <label>${spending?'Машина или предприятие':'Машина'}<select id=vehicle onchange="cats()">${vehicles}</select></label>
+    <div id=fields></div><button class="primary ${spending?'spend':''}">Сохранить</button>`
+  cats()
+  $('dlg').showModal()
+}
+function cats(){
+  const i=+$('vehicle').value
+  let choices
+  if(mode==='income')choices=[baseIncome[i<3?0:1],'Прочий доход',...extra[0],'＋ Статья дохода']
+  if(mode==='expense')choices=[...(i===10?overhead:baseExpense),...(i<3?truckExpense:[]),'Прочий расход',...extra[1],'＋ Статья расхода']
+  if(mode==='metric')choices=i<3?metrics:['Пробег']
+  const label={income:'Статья дохода',expense:'Статья расхода',metric:'Показатель'}[mode]
+  $('fields').innerHTML=`<label>${label}<select id=cat onchange="details()">${choices.map(c=>'<option>'+esc(c)+'</option>').join('')}</select></label><div id=detail></div>`
+  details()
+}
+function field(l,k='amount',type='number'){
+  const attrs=type==='number'?'inputmode="decimal" min="0.01" step="0.01"':'maxlength="120" pattern=".*\\S.*"'
+  return `<label>${l}<input id="${k}" required type="${type}" ${attrs}></label>`
+}
+function details(p=false){
+  const c=$('cat').value
+  let html=c.startsWith('＋')?field('Название статьи','custom','text'):''
+  if(c==='Диспетчер')html+='<label>Способ расчёта<select onchange="details(this.selectedIndex===1)"><option>Сумма</option><option '+(p?'selected':'')+'>Процент от рейса</option></select></label>'
+  html+=p?field('Полная стоимость рейса, ₽','base')+field('Ставка, %')+'<p id=calc></p>':field(c==='Рейсы'?'Количество рейсов':c==='Пробег'?'Пройдено, км':'Сумма, ₽')
+  if(c==='Топливо')html+=field('Литры','note')
+  if(['Прочий доход','Прочий расход'].includes(c))html+=field('Пояснение','note','text')
+  $('detail').innerHTML=html
+  if(c==='Рейсы')Object.assign($('amount'),{step:1,min:1,inputMode:'numeric'})
+  if(p)$('amount').max=100
+  $('detail').oninput=p?()=>$('calc').textContent='Комиссия '+money(+$('amount').value*+$('base').value/100):null
+}
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  const i=+$('vehicle').value,date=$('date').value
+  let c=$('cat').value,v=+$('amount').value,n=$('note')?.value.trim()||''
+  if($('custom')){
+    c=$('custom').value.trim()
+    const taken=[...baseIncome,...baseExpense,...truckExpense,...overhead,...metrics,'Прочий расход',...extra.flat()]
+    if(!c||c.startsWith('＋')||taken.some(x=>x.toLowerCase()===c.toLowerCase()))return alert('Выберите уникальное название')
+    extra[mode==='income'?0:1].push(c)
+  }
+  if($('base')){
+    n=v+'% от '+money(+$('base').value)
+    v=Math.round(v*$('base').value)/100
+  }
+  if(mode==='metric'){n=v;v=0}
+  if(mode==='expense')v=-v
+  data.push({i,c,date,v,n})
+  $('dlg').close()
+  if(id>=0&&id!==i){id=-1;page=2}
+  render();scrollTo(0,0)
+  if(date<start||date>end){
+    const msg=document.createElement('section')
+    msg.className='row notice'
+    msg.innerHTML='Запись сохранена за '+ruDate(date)+'. Эта дата вне выбранного периода.<button class=plain>Показать день</button>'
+    msg.querySelector('button').onclick=()=>{start=end=date;period='Свой период';explicitPeriod=true;render()}
+    $('app').querySelector('.period').after(msg)
+  }
+}
 render()
 </script></html>
